@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import gsap from "gsap";
 import { Routes, Route } from "react-router-dom";
+import { ContactProvider } from "./context/ContactContext";
 
 import Header from "./component/Header";
 import Rout from "./component/Rout";
@@ -40,9 +41,11 @@ export default function App() {
           isContentReady ? "opacity-100" : "opacity-0"
         }`}
       >
+        <ContactProvider>
         <Header />
         <Rout />
         <Custom />
+        </ContactProvider>
       </div>
     </>
   );

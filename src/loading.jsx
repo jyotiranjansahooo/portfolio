@@ -1,137 +1,59 @@
-import React, { useMemo } from 'react';
-
-const DigitalGridWeaveLoading = () => {
-  // Generate subtle, background grid lines or particles
-  const gridLines = useMemo(() => {
-    return Array.from({ length: 15 }).map((_, i) => ({
-      id: i,
-      // Position lines deterministically
-      rotation: `${(i * 30) % 180}deg`,
-      scale: `${1.2 + (i % 3) * 0.1}`,
-      delay: `${(i % 5) * 0.15}s`,
-      duration: `${4 + (i % 3)}s`,
-      opacity: 0.03 + (i % 3) * 0.02, // Very subtle opacity
-    }));
-  }, []);
-
+export default function Loading() {
   return (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gray-900/95 backdrop-blur-sm pointer-events-auto">
-      <style>{`
-        /* CSS Keyframes for the Digital Grid Weave */
-        @keyframes subtleSpin { 
-          from { transform: rotate(0deg); } 
-          to { transform: rotate(360deg); } 
-        }
-        @keyframes pulseBar { 
-          0%, 100% { width: 10%; background-color: #4f46e5; } 
-          50% { width: 90%; background-color: #a855f7; } 
-        }
-        @keyframes shimmer {
-            0%, 100% { opacity: 0.8; }
-            50% { opacity: 1; }
-        }
-        @keyframes wave {
-          0% { transform: scaleX(0); }
-          50% { transform: scaleX(1); }
-          100% { transform: scaleX(0); }
-        }
+    <div className="min-h-screen w-full flex items-center justify-center bg-[#231042] overflow-hidden">
+      
+      {/* Animated background orbs */}
+      <div className="absolute inset-0">
+        <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-[#6D33D0]/30 blur-3xl animate-spin-slow" />
+        <div className="absolute top-1/2 -right-32 h-96 w-96 rounded-full bg-[#6D33D0]/20 blur-3xl animate-pulse" />
+      </div>
 
-        .grid-line {
-          position: absolute;
-          width: 100%;
-          height: 1px;
-          background: linear-gradient(90deg, transparent, currentColor, transparent);
-          transform-origin: center;
-          animation: subtleSpin linear infinite;
-          mix-blend-mode: screen;
-        }
-
-        .loader-bar {
-          position: relative;
-          width: 80px;
-          height: 8px;
-          border-radius: 4px;
-          overflow: hidden;
-          background: rgba(255, 255, 255, 0.1);
-          margin-top: 2rem;
-        }
-
-        .loader-bar-fill {
-          height: 100%;
-          border-radius: 4px;
-          animation: pulseBar 2.5s ease-in-out infinite;
-        }
-
-        .hexagon-inner {
-          animation: spinSlow 8s linear infinite reverse;
-        }
+      {/* Main loader */}
+      <div className="relative z-10 flex flex-col items-center gap-8">
         
+        {/* Rotating ring */}
+        <div className="relative flex items-center justify-center">
+          <div className="h-32 w-32 sm:h-40 sm:w-40 rounded-full border-4 border-[#6D33D0]/30 animate-spin" />
+          <div className="absolute h-24 w-24 sm:h-28 sm:w-28 rounded-full border-4 border-t-[#6D33D0] border-transparent animate-spin-reverse" />
+          
+          {/* Center icon */}
+          <div className="absolute flex items-center justify-center h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-[#6D33D0] text-white shadow-xl animate-pulse">
+            <span className="text-xl sm:text-2xl font-bold">🐰</span>
+          </div>
+        </div>
+
+        {/* Text */}
+        <div className="text-center">
+          <p className="text-lg sm:text-xl font-semibold text-white tracking-wide">
+            Loading jr.sahoo Profile
+          </p>
+          <p className="text-sm text-white/60 mt-1">
+            Preparing your jr. space
+          </p>
+        </div>
+
+        {/* Progress bar */}
+        <div className="w-48 sm:w-64 h-1 bg-white/10 rounded-full overflow-hidden">
+          <div className="h-full w-1/3 bg-[#6D33D0] animate-loading-bar" />
+        </div>
+      </div>
+
+      {/* Tailwind custom animations */}
+      <style jsx>{`
+        @keyframes loading-bar {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(300%); }
+        }
+        .animate-loading-bar {
+          animation: loading-bar 1.4s infinite ease-in-out;
+        }
+        .animate-spin-slow {
+          animation: spin 18s linear infinite;
+        }
+        .animate-spin-reverse {
+          animation: spin 1.2s linear infinite reverse;
+        }
       `}</style>
-
-      {/* Grid Lines Background Effect */}
-      <div className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none">
-        {gridLines.map(line => (
-          <div
-            key={line.id}
-            className="grid-line text-indigo-400/80"
-            style={{
-              transform: `rotate(${line.rotation}) scaleX(${line.scale})`,
-              opacity: line.opacity,
-              animationDuration: `${line.duration}s`,
-              animationDelay: line.delay,
-            }}
-            aria-hidden
-          />
-        ))}
-      </div>
-
-      {/* Main Loader Container */}
-      <div className="relative z-10 flex flex-col items-center justify-center p-8">
-        
-        {/* Animated Geometric Shape (e.g., a rotating hexagon) */}
-        <div className="w-24 h-24 text-white" style={{ animation: 'shimmer 2s ease-in-out infinite' }}>
-          <svg viewBox="0 0 100 100" className="w-full h-full text-indigo-400/80" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-            {/* Outer Ring */}
-            <circle cx="50" cy="50" r="45" opacity="0.1" />
-
-            {/* Pulsing Hexagon */}
-            <g className="hexagon-inner" style={{ transformOrigin: '50% 50%' }}>
-                <polygon 
-                  points="50,5 93.3,30 93.3,75 50,100 6.7,75 6.7,30" 
-                  strokeLinejoin="round" 
-                  strokeDasharray="200" 
-                  strokeDashoffset="0" 
-                  style={{ 
-                    animation: 'wave 2s linear infinite alternate',
-                    transformOrigin: 'center',
-                    transformBox: 'fill-box'
-                  }}
-                  opacity="0.9"
-                  fill="none"
-                  stroke="#a855f7" // Violet
-                />
-            </g>
-          </svg>
-        </div>
-
-        {/* Loading Text */}
-        <h1 className="text-xl md:text-3xl font-mono mt-8 text-gray-100 uppercase tracking-widest animate-pulse">
-          <span className="text-indigo-400">&lt;</span>LOADING<span className="text-indigo-400">/&gt;</span>
-        </h1>
-
-        {/* Loading Bar */}
-        <div className="loader-bar">
-          <div className="loader-bar-fill" />
-        </div>
-        
-        {/* Sub-text for context */}
-        <p className="text-sm mt-4 text-gray-400 font-sans">
-          Initializing Portfolio. . .
-        </p>
-
-      </div>
     </div>
   );
-};
-
-export default DigitalGridWeaveLoading;
+}

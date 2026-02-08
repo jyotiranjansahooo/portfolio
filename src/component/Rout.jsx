@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Hero from "./Hero";
 import About from "./About";
 import Projec from "./Projec";
+import Footer from "./Footer";
 
 export default function AppRoutes() {
   return (
@@ -14,6 +15,7 @@ export default function AppRoutes() {
             <Hero />
             <About />
             <Projec />
+            <Footer/>
           </>
         }
       />

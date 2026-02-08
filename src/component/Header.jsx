@@ -1,5 +1,8 @@
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
+import { useContact } from "../context/ContactContext";
+import "../styles/button.css";
+
 import {
   FiGithub,
   FiInstagram,
@@ -20,6 +23,14 @@ const Header = () => {
 
   const form = useRef();
 
+  const [isLoaded, setIsLoaded] = useState(false);
+ useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoaded(true);
+    }, 800);
+    return () => clearTimeout(timer);
+  }, []);
+
   // Toast
   const [toast, setToast] = useState(null);
   const showToast = (type, message, ttl = 3500) => {
@@ -35,7 +46,7 @@ const Header = () => {
       () => {
         showToast("success", "Message sent successfully!");
         e.target.reset();
-        closecontact();
+        closeContact();
       },
       (error) => {
         console.error("FAILED...", error.text);
@@ -44,12 +55,11 @@ const Header = () => {
     );
   };
 
+const { openContact, closeContact, contactOpen } = useContact();
+
+
   const [open, setopen] = useState(false);
   const toggleMenu = () => setopen(!open);
-
-  const [contactopen, setcontact] = useState(false);
-  const opencontact = () => setcontact(true);
-  const closecontact = () => setcontact(false);
 
   const [scrolled, setScrolled] = useState(false);
 
@@ -200,14 +210,25 @@ const Header = () => {
           </div>
 
           {/* Contact Button */}
-          <motion.button
-            onClick={opencontact}
-            className="hidden lg:block px-4 py-2 rounded-xl bg-gradient-to-r from-gray-400 to-gray-100 text-violet-700 font-bold hover:from-violet-700 hover:to-purple-700 hover:text-white relative overflow-hidden group"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Get in touch
-          </motion.button>
+          {!isLoaded ? (
+  /* -------- SIMPLE BUTTON (while loading) -------- */
+  <button
+    className="px-8 py-3 rounded-full bg-[#6D33D0]/70 text-white font-medium cursor-not-allowed"
+    disabled
+  >
+    Get in touch
+  </button>
+) : (
+  /* -------- CREATIVE BUTTON (after loading) -------- */
+  <button
+    onClick={openContact}
+    className="creative-btn"
+  >
+    <div className="left"></div>
+    Get in touch
+    <div className="right"></div>
+  </button>
+)}
 
           {/* Mobile Menu Button */}
           <div className="lg:hidden flex items-center">
@@ -269,15 +290,25 @@ const Header = () => {
                     </motion.button>
                   ))}
 
-                  <motion.button
-                    onClick={() => {
-                      opencontact();
-                      toggleMenu();
-                    }}
-                    className="w-full mt-4 px-4 py-3 rounded-xl bg-gradient-to-r from-gray-400 to-gray-100 text-violet-700 font-bold hover:from-violet-700 hover:to-purple-700 hover:text-white transition-all duration-300"
-                  >
-                    Get in touch
-                  </motion.button>
+                   {!isLoaded ? (
+  /* -------- SIMPLE BUTTON (while loading) -------- */
+  <button
+    className="px-8 py-3 rounded-full bg-[#6D33D0]/70 text-white font-medium cursor-not-allowed"
+    disabled
+  >
+    Get in touch
+  </button>
+) : (
+  /* -------- CREATIVE BUTTON (after loading) -------- */
+  <button
+    onClick={openContact}
+    className="creative-btn"
+  >
+    <div className="left"></div>
+    Get in touch
+    <div className="right"></div>
+  </button>
+)}
 
                   <div className="flex items-center space-x-6 mt-4 text-gray-400">
                     <a
@@ -310,7 +341,7 @@ const Header = () => {
 
         {/* ===== CONTACT FORM (Paper Fold) ===== */}
         <AnimatePresence>
-          {contactopen && (
+         {contactOpen && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -335,7 +366,7 @@ const Header = () => {
                   <h1 className="text-xl font-serif text-purple-500">
                     Get in touch
                   </h1>
-                  <button onClick={closecontact}>
+                  <button onClick={closeContact}>
                     <FiX className="w-5 h-5 text-gray-300 font-extrabold" />
                   </button>
                 </div>

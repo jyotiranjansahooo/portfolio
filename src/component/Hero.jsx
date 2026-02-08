@@ -3,6 +3,22 @@ import Spline from "@splinetool/react-spline";
 import DecryptedText from "../components/DecryptedText";
 
 const Hero = () => {
+  const nameText = "Jyoti  ranjan  sahoo";
+  const letterVariants = {
+    initial: { y: -100, opacity: 0 },
+    animate: (i) => ({
+      y: 0,
+      opacity: 1,
+      transition: {
+        delay: 1.8 + i * 0.08,
+        duration: 0.6,
+        type: "spring",
+        stiffness: 100,
+        damping: 15,
+      },
+    }),
+  };
+
   return (
     <section className="h-screen bg-gradient-to-b from-violet-600 to-black flex xl:flex-row flex-col-reverse items-center justify-between lg:px-24 px-10 relative overflow-hidden">
       
@@ -32,12 +48,23 @@ const Hero = () => {
           <br />
           <motion.span
             id="name"
-            className="font-['Playfair_Display'] font-bold bg-gradient-to-r from-purple-500 via-cyan-500 to-pink-500 bg-clip-text text-transparent"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.8, duration: 1.5 }}
+            className="font-['Playfair_Display'] font-bold bg-gradient-to-r from-purple-500 via-cyan-500 to-pink-500 bg-clip-text text-transparent inline-block"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.8, duration: 0.5 }}
           >
-            Jyoti ranjan sahoo
+            {nameText.split("").map((letter, i) => (
+              <motion.span
+                key={i}
+                custom={i}
+                variants={letterVariants}
+                initial="initial"
+                animate="animate"
+                className="inline-block"
+              >
+                {letter}
+              </motion.span>
+            ))}
           </motion.span>
         </motion.h1>
 
