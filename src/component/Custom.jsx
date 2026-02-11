@@ -27,19 +27,15 @@ const Custom = () => {
       xbord(e.clientX);
       ybord(e.clientY);
     };
-
     const mousedown = () => {
       gsap.to([curse, curserBord], { scale: 0.6, duration: 0.2 });
     };
-
     const mouseup = () => {
       gsap.to([curse, curserBord], { scale: 1, duration: 0.2 });
     };
-
     window.addEventListener("mousemove", mousemove);
     document.addEventListener("mousedown", mousedown);
     document.addEventListener("mouseup", mouseup);
-
     return () => {
       window.removeEventListener("mousemove", mousemove);
       document.removeEventListener("mousedown", mousedown);
@@ -47,7 +43,6 @@ const Custom = () => {
       gsap.killTweensOf([curse, curserBord]);
     };
   }, []);
-
   return (
     <>
       <div

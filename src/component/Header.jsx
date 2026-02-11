@@ -222,7 +222,7 @@ const { openContact, closeContact, contactOpen } = useContact();
   /* -------- CREATIVE BUTTON (after loading) -------- */
   <button
     onClick={openContact}
-    className="creative-btn"
+    className="creative-btn "
   >
     <div className="left"></div>
     Get in touch
@@ -363,11 +363,11 @@ const { openContact, closeContact, contactOpen } = useContact();
                 className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md p-6"
               >
                 <div className="flex justify-between items-center mb-4">
-                  <h1 className="text-xl font-serif text-purple-500">
+                  <h1 className="text-xl font-serif text-purple-500 ">
                     Get in touch
                   </h1>
                   <button onClick={closeContact}>
-                    <FiX className="w-5 h-5 text-gray-300 font-extrabold" />
+                    <FiX className="w-5 h-5 text-gray-300 font-extrabold " />
                   </button>
                 </div>
 

@@ -54,7 +54,7 @@ export default function Footer() {
     sm:text-xs
     md:text-sm
     lg:text-base
-    text-[#6D33D0]
+    text-[#7345c3]
     text-center
     leading-relaxed
     tracking-tight
@@ -64,16 +64,16 @@ export default function Footer() {
   "
   style={{ fontFamily: "'Press Start 2P', monospace" }}
 >
-  Let’s build something
+  Let’s build something {" "}
   <br className="md:hidden" />
   meaningful
 </h2>
 
     <p className="max-w-md text-center">
-  <span className="block text-lg font-light tracking-[0.2em] text-white/80 uppercase">
+  <span className="block text-lg  tracking-[0.2em] text-white/90  uppercase">
     Design · Motion · Identity
   </span>
-  <span className="block mt-2 text-sm text-white/50 font-serif italic">
+  <span className="block mt-2 text-sm text-white/70 font-serif italic">
     Crafted with precision
   </span>
 </p>

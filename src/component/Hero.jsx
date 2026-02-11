@@ -3,7 +3,7 @@ import Spline from "@splinetool/react-spline";
 import DecryptedText from "../components/DecryptedText";
 
 const Hero = () => {
-  const nameText = "Jyoti  ranjan  sahoo";
+  const nameText = `Jyoti ranjan sahoo`;
   const letterVariants = {
     initial: { y: -100, opacity: 0 },
     animate: (i) => ({
@@ -18,7 +18,6 @@ const Hero = () => {
       },
     }),
   };
-
   return (
     <section className="h-screen bg-gradient-to-b from-violet-600 to-black flex xl:flex-row flex-col-reverse items-center justify-between lg:px-24 px-10 relative overflow-hidden">
       
@@ -54,17 +53,18 @@ const Hero = () => {
             transition={{ delay: 1.8, duration: 0.5 }}
           >
             {nameText.split("").map((letter, i) => (
-              <motion.span
-                key={i}
-                custom={i}
-                variants={letterVariants}
-                initial="initial"
-                animate="animate"
-                className="inline-block"
-              >
-                {letter}
-              </motion.span>
-            ))}
+  <motion.span
+    key={i}
+    custom={i}
+    variants={letterVariants}
+    initial="initial"
+    animate="animate"
+    className="inline-block"
+  >
+    {letter === " " ? "\u00A0" : letter}
+  </motion.span>
+))}
+
           </motion.span>
         </motion.h1>
 
