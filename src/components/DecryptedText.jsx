@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
-import { motion } from 'motion/react';
+// eslint-disable-next-line no-unused-vars
+import { motion } from 'framer-motion';
 
 export default function DecryptedText({
   text,

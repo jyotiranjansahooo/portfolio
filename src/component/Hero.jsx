@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import Spline from "@splinetool/react-spline";
 import DecryptedText from "../components/DecryptedText";

@@ -124,8 +124,7 @@ const About = () => {
   return (
     <section
       ref={sectionRef}
-      className="min-h-screen w-full bg-gradient-to-b from-black to-purple-500 relative overflow-hidden"
-    >
+className="w-full bg-gradient-to-b from-black to-purple-500 relative overflow-hidden py-20"    >
       {/* STARS */}
       <div className="absolute inset-0 pointer-events-none">
         {[...Array(10)].map((_, i) => (
@@ -159,9 +158,9 @@ const About = () => {
 
           <div
             ref={contentRef}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
-          >
-            <div className="space-y-6 text-gray-100 text-lg">
+className="grid lg:grid-cols-[60%_40%] gap-12 items-center"        
+  >
+            <div className="space-y-6 text-gray-100 text-lg text-center">
               <p className="text-2xl md:text-4xl font-medium text-white font-serif italic">
                 I’m a{" "}
                 <span className="font-bold text-pink-400 font-serif" >

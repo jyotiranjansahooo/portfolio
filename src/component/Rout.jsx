@@ -7,7 +7,6 @@ import Footer from "./Footer";
 export default function AppRoutes() {
   return (
     <Routes>
-      {/* Home page with all sections */}
       <Route
         path="/"
         element={
@@ -19,7 +18,6 @@ export default function AppRoutes() {
           </>
         }
       />
-      {/* Individual pages */}
       <Route path="/about" element={<About /> } />
       <Route path="/home" element={<Hero />} />
       <Route path="/projects" element={<Projec />} />

@@ -111,7 +111,7 @@ const { openContact, closeContact, contactOpen } = useContact();
       name: "Download CV",
       onClick: () => {
         const link = document.createElement("a");
-        link.href = "/img/JYOTI RANJAN SAHOO (2).pdf";
+        link.href = "/img/jyotiranjansahoocv.pdf";
         link.download = "JyotiranjanSahoo-CV.pdf";
         document.body.appendChild(link);
         link.click();
